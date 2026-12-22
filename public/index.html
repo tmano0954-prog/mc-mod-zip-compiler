@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC Mod Zip-to-JAR Compiler</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MC Mod Zip-to-JAR Compiler</h1>
+      <p>Select a loader &amp; version, upload your mod <code>.zip</code>, and compile inside the <code>$:</code> shell using Maven Central.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Mod Loader
+        <select id="loaderSelect"></select>
+      </label>
+
+      <label>
+        Minecraft Version
+        <select id="versionSelect"></select>
+      </label>
+
+      <label>
+        Mod Source (.zip)
+        <input type="file" id="zipInput" accept=".zip" />
+      </label>
+
+      <button id="uploadBtn" type="button">Upload &amp; Start Shell</button>
+      <a id="downloadBtn" class="hidden" download>Download Compiled .jar</a>
+    </section>
+
+    <div class="hint">
+      Inside the terminal, try:
+      <code>wget -install gradle 8.14</code> &rarr;
+      <code>jdk 21</code> &rarr;
+      <code>build</code>
+    </div>
+
+    <div id="terminal-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
