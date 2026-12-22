@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       zip_path:
-        description: "Path to mod source zip inside repo (e.g. mods/NTTA_Sign_2.2-starter.zip)"
+        description: "Path to mod source zip inside repo"
         required: true
         default: "mod-source.zip"
       java_version:
