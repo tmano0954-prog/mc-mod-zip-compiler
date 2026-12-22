@@ -1,0 +1,49 @@
+name: Build Mod JAR
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Path to mod source zip inside repo (e.g. mods/NTTA_Sign_2.2-starter.zip)"
+        required: true
+        default: "mod-source.zip"
+      java_version:
+        description: "JDK version (8 for Forge 1.12.2, 17/21 for newer)"
+        required: true
+        default: "8"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java_version }}
+
+      - name: Extract mod zip
+        run: |
+          test -f "${{ inputs.zip_path }}" || (echo "Missing zip: ${{ inputs.zip_path }}" && exit 1)
+          rm -rf build_work && mkdir -p build_work
+          unzip -q "${{ inputs.zip_path }}" -d build_work
+
+      - name: Build with Gradle
+        run: |
+          cd build_work
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew build --no-daemon
+          else
+            gradle build --no-daemon
+          fi
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-mod-jar
+          path: build_work/**/build/libs/*.jar
+          if-no-files-found: error
