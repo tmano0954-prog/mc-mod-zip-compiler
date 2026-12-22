@@ -32,7 +32,7 @@ while true; do
           GRADLE_HOME=$(find /opt/gradle -maxdepth 1 -type d -name "gradle-*" | head -n 1)
           export PATH="${GRADLE_HOME}/bin:$PATH"
           GRADLE_VER="$VER"
-          sed "s/{VERSION}/${VER}/g" /opt/mc-shell/banners/gradle.txt
+          sed "s/{VERSION}/${VER}/g" /opt/mc-shell/banners/gradle.tfc
         else
           echo "Failed to download Gradle ${VER}."
         fi
@@ -45,7 +45,7 @@ while true; do
       VER="$ARGS"
       VER=${VER:-$JAVA_VER}
       JAVA_VER="$VER"
-      sed "s/{VERSION}/${VER}/g" /opt/mc-shell/banners/java.txt
+      sed "s/{VERSION}/${VER}/g" /opt/mc-shell/banners/java.tfc
       echo "Active JDK target set to Java ${VER} (Maven Central ready)."
       ;;
 
