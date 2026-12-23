@@ -33,7 +33,7 @@ jobs:
             printf "pluginManagement {\n  repositories {\n    maven {\n      name = \"GTNH Maven\"\n      url = \"https://nexus.gtnewhorizons.com/repository/public/\"\n    }\n    gradlePluginPortal()\n    mavenCentral()\n  }\n}\nrootProject.name = \"TxTollSigns\"\n" > settings.gradle
           fi
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
-          gradle build --no-daemon -Dorg.gradle.java.installations.auto-download=true
+          GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx2g" gradle build --no-daemon --no-scan -Dorg.gradle.java.home="$JAVA_HOME_17_X64" -Dorg.gradle.java.installations.auto-download=true
       - name: Upload JARs
         uses: actions/upload-artifact@v4
         with:
