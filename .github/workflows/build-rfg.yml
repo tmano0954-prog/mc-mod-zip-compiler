@@ -29,6 +29,21 @@ jobs:
           unzip -q "${{ inputs.zip_path }}" -d build_work
           WORK_DIR=$(dirname "$(find build_work -name "build.gradle" | head -n 1)")
           cd "$WORK_DIR"
+          if [ ! -f settings.gradle ] && [ ! -f settings.gradle.kts ]; then
+            cat > settings.gradle << 'EOF'
+pluginManagement {
+    repositories {
+        maven {
+            name = "GTNH Maven"
+            url = "https://nexus.gtnewhorizons.com/repository/public/"
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = "TxTollSigns"
+EOF
+          fi
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
           gradle build --no-daemon -Dorg.gradle.java.installations.auto-download=true
       - name: Upload JARs
