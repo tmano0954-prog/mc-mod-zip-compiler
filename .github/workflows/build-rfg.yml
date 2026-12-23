@@ -22,11 +22,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Gradle 8.10.2 without Develocity injection
+      - name: Install Gradle 8.10.2
         run: |
+          mkdir -p "$HOME/gradle" "$HOME/.local/bin"
           curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
-          unzip -q /tmp/gradle.zip -d /opt/gradle
-          ln -sf /opt/gradle/gradle-8.10.2/bin/gradle /usr/local/bin/gradle
+          unzip -q /tmp/gradle.zip -d "$HOME/gradle"
+          ln -sf "$HOME/gradle/gradle-8.10.2/bin/gradle" "$HOME/.local/bin/gradle"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Unpack and build
         env:
           JAVA_HOME: ${{ steps.java17.outputs.path }}
