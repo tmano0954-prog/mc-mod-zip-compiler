@@ -39,19 +39,7 @@ jobs:
           WORK_DIR=$(dirname "$(find build_work -name "build.gradle" | head -n 1)")
           cd "$WORK_DIR"
           if [ ! -f settings.gradle ] && [ ! -f settings.gradle.kts ]; then
-            cat << 'SETTINGS' > settings.gradle
-pluginManagement {
-  repositories {
-    maven {
-      name = "GTNH Maven"
-      url = "https://nexus.gtnewhorizons.com/repository/public/"
-    }
-    gradlePluginPortal()
-    mavenCentral()
-  }
-}
-rootProject.name = "TxTollSigns"
-SETTINGS
+            printf "pluginManagement {\n  repositories {\n    maven {\n      name = \"GTNH Maven\"\n      url = \"https://nexus.gtnewhorizons.com/repository/public/\"\n    }\n    gradlePluginPortal()\n    mavenCentral()\n  }\n}\nrootProject.name = \"TxTollSigns\"\n" > settings.gradle
           fi
           gradle build --no-daemon -Dorg.gradle.jvmargs="-Xmx2g"
       - name: Upload JARs
