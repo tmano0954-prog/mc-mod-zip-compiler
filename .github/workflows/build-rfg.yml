@@ -22,12 +22,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Gradle 8.10.2
+      - name: Install Gradle 9.2.1
         run: |
           mkdir -p "$HOME/gradle" "$HOME/.local/bin"
-          curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
           unzip -q /tmp/gradle.zip -d "$HOME/gradle"
-          ln -sf "$HOME/gradle/gradle-8.10.2/bin/gradle" "$HOME/.local/bin/gradle"
+          ln -sf "$HOME/gradle/gradle-9.2.1/bin/gradle" "$HOME/.local/bin/gradle"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Unpack and build
         env:
