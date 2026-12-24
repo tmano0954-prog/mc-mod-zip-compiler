@@ -22,9 +22,9 @@ jobs:
           GRADLE_DIR=$(dirname "$(find build_work -name "build.gradle" | head -n 1)")
           cd "$GRADLE_DIR"
           if [ "${{ inputs.java_version }}" = "8" ] && grep -q "ForgeGradle:2\." build.gradle; then
-            curl -sSL -o /tmp/gradle-4.9.zip https://services.gradle.org/distributions/gradle-4.9-bin.zip
-            unzip -qo /tmp/gradle-4.9.zip -d /tmp/gradle-dist
-            /tmp/gradle-dist/gradle-4.9/bin/gradle build --no-daemon
+            curl -sSL -o /tmp/gradle-9.2.1.zip https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+            unzip -qo /tmp/gradle-9.2.1.zip -d /tmp/gradle-dist
+            /tmp/gradle-dist/gradle-9.2.1/bin/gradle build --no-daemon
           elif [ -f "./gradlew" ]; then chmod +x ./gradlew && ./gradlew build --no-daemon
           else gradle build --no-daemon; fi
       - uses: actions/upload-artifact@v4
