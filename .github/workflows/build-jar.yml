@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: ${{ inputs.java_version }}
       - run: rm -rf build_work && mkdir -p build_work && unzip -q "${{ inputs.zip_path }}" -d build_work
       - run: |
