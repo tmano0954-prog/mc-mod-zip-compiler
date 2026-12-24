@@ -12,17 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        id: java8
-        with:
-          distribution: temurin
-          java-version: "8"
-      - uses: actions/setup-java@v4
-        id: java17
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Install Gradle 9.2.1
+      - uses: actions/setup-java@v5
+      id: java8
+      with:
+        distribution: zulu
+        java-version: "8"
+    - uses: actions/setup-java@v5
+      id: java25
+      with:
+        distribution: zulu
+        java-version: "25"
+    - name: Install Gradle 9.2.1
         run: |
           mkdir -p "$HOME/gradle" "$HOME/.local/bin"
           curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
@@ -31,7 +31,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Unpack and build
         env:
-          JAVA_HOME: ${{ steps.java17.outputs.path }}
+          JAVA_HOME: ${{ steps.java25.outputs.path }}
           ORG_GRADLE_PROJECT_org_gradle_java_installations_auto_download: "true"
         run: |
           rm -rf build_work && mkdir -p build_work
