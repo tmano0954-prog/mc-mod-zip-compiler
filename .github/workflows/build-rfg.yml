@@ -24,7 +24,7 @@ jobs:
           java-version: 8
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.1.1"
+          gradle-version: "9.2.1"
       - name: Verify mod zip and extract
         run: |
           ZIP_FILE="${{ inputs.zip_path || 'mods/TxTollSigns-1.7.10-source.zip' }}"
