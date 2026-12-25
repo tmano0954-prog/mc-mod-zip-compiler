@@ -1,34 +1,19 @@
-name: Build Mod JAR
-on:
-  workflow_dispatch:
-    inputs:
-      zip_path:
-        required: true
-        default: "mods/NTTA_Sign_Pack-1.12.2-starter.zip"
-      java_version:
-        required: true
-        default: "8"
+name: Build mod jar
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v4
         with:
-          distribution: zulu
-          java-version: ${{ inputs.java_version }}
-      - run: rm -rf build_work && mkdir -p build_work && unzip -q "${{ inputs.zip_path }}" -d build_work
-      - run: |
-          GRADLE_DIR=$(dirname "$(find build_work -name "build.gradle" | head -n 1)")
-          cd "$GRADLE_DIR"
-          if [ "${{ inputs.java_version }}" = "8" ] && grep -q "ForgeGradle:2\." build.gradle; then
-            curl -sSL -o /tmp/gradle-9.2.1.zip https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
-            unzip -qo /tmp/gradle-9.2.1.zip -d /tmp/gradle-dist
-            /tmp/gradle-dist/gradle-9.2.1/bin/gradle build --no-daemon
-          elif [ -f "./gradlew" ]; then chmod +x ./gradlew && ./gradlew build --no-daemon
-          else gradle build --no-daemon; fi
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+      - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: compiled-mod-jar
-          path: build_work/**/build/libs/*.jar
-          if-no-files-found: error
+          name: prsigns-jar
+          path: build/libs/*.jar
