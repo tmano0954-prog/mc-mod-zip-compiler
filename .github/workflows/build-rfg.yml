@@ -23,21 +23,22 @@ jobs:
           distribution: temurin
           java-version: 8
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.1.1"
       - name: Verify mod zip and extract
         run: |
           ZIP_FILE="${{ inputs.zip_path || 'mods/TxTollSigns-1.7.10-source.zip' }}"
           ls -lh "$ZIP_FILE"
           mkdir -p work && unzip -q -o "$ZIP_FILE" -d work
-          ls -la work
       - name: Build JAR
         run: |
           cd work
           if [ -x ./gradlew ]; then
-            ./gradlew build --no-daemon
+            ./gradlew build --no-daemon --stacktrace
           elif [ -f ./gradlew ]; then
-            chmod +x gradlew && ./gradlew build --no-daemon
+            chmod +x gradlew && ./gradlew build --no-daemon --stacktrace
           else
-            gradle build --no-daemon
+            gradle build --no-daemon --stacktrace
           fi
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
