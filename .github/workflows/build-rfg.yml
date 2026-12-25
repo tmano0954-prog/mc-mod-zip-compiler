@@ -40,8 +40,6 @@ jobs:
             sed -i '/vendor\s*=\s*JvmVendorSpec\.AZUL/d' work/build.gradle
           fi
       - name: Build JAR
-        env:
-          GRADLE_OPTS: "-Dorg.gradle.java.home=${JAVA_HOME_17_X64:-$JAVA_HOME}"
         run: |
           cd work
           java -version
