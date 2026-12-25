@@ -18,14 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: actions/setup-java@v5
+      - name: Setup Java 8 (toolchain)
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 8
+      - name: Setup Java 17 (Gradle daemon)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.2.1"
@@ -38,8 +40,11 @@ jobs:
             sed -i '/vendor\s*=\s*JvmVendorSpec\.AZUL/d' work/build.gradle
           fi
       - name: Build JAR
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.java.home=${JAVA_HOME_17_X64:-$JAVA_HOME}"
         run: |
           cd work
+          java -version
           gradle --version
           if [ -x ./gradlew ]; then
             ./gradlew build --no-daemon --stacktrace
