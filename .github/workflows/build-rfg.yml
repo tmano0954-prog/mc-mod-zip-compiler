@@ -43,6 +43,35 @@ jobs:
           if [ ! -f settings.gradle ] && [ ! -f settings.gradle.kts ]; then
             echo "rootProject.name = 'cline-ave-toll-accessories'" > settings.gradle
           fi
+    if [ ! -f build.gradle ] && [ ! -f build.gradle.kts ]; then
+      cat <<'EOF' > build.gradle
+plugins {
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.2'
+}
+
+group = 'com.cline.toll'
+version = '1.0'
+archivesBaseName = 'cline-ave-toll-accessories'
+
+minecraft {
+    mcVersion = '1.7.10'
+    username = 'Developer'
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java']
+        resources.srcDirs = ['src/main/resources']
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+EOF
+    fi
           java -version
           gradle --version
           if [ -x ./gradlew ]; then
