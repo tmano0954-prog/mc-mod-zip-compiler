@@ -17,20 +17,16 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Prepare work directory
+      - name: Prepare work and build.gradle
         run: |
           mkdir -p work
-          ls -la mods || true
-
-      - name: Scaffold build.gradle if missing
-        run: |
           cd work
           if [ ! -f settings.gradle ]; then
-            printf "rootProject.name = 'cline-ave-toll-accessories'\n" > settings.gradle
+            echo "rootProject.name = 'cline-ave-toll-accessories'" > settings.gradle
           fi
           if [ ! -f build.gradle ] && [ ! -f build.gradle.kts ]; then
-            cat <<'EOF' > build.gradle
-plugins {
+            python3 - <<'PY'
+content = """plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.2'
 }
 
@@ -43,26 +39,20 @@ minecraft {
     username = 'Developer'
 }
 
-sourceSets {
-    main {
-        java.srcDirs = ['src/main/java']
-        resources.srcDirs = ['src/main/resources']
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
 }
-EOF
+"""
+            open("build.gradle", "w").write(content)
+PY
           fi
 
       - name: Build JAR
         run: |
           cd work
           java -version
-          gradle --version || true
           if [ -x ./gradlew ]; then
             ./gradlew build --no-daemon --stacktrace
           elif [ -f ./gradlew ]; then
