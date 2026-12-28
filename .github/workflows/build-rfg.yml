@@ -40,6 +40,9 @@ jobs:
       - name: Build JAR
         run: |
           cd work
+          if [ ! -f settings.gradle ] && [ ! -f settings.gradle.kts ]; then
+            echo "rootProject.name = 'cline-ave-toll-accessories'" > settings.gradle
+          fi
           java -version
           gradle --version
           if [ -x ./gradlew ]; then
