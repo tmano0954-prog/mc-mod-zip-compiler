@@ -1,9 +1,13 @@
-name: Build RFG Mod
+﻿name: Build RFG Mod
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
+    inputs:
+      mod_zip:
+        description: 'Path to the mod source zip in the repo'
+        required: true
+        default: 'mods/TxDOT-API-1.7.10-source.zip'
+        type: string
 
 jobs:
   build:
@@ -17,46 +21,19 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Prepare work and build.gradle
+      - name: Extract mod zip
         run: |
+          rm -rf work
           mkdir -p work
-          cd work
-          if [ ! -f settings.gradle ]; then
-            echo "rootProject.name = 'cline-ave-toll-accessories'" > settings.gradle
-          fi
-          if [ ! -f build.gradle ] && [ ! -f build.gradle.kts ]; then
-            python3 - <<'PY'
-content = """plugins {
-    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.2'
-}
-
-group = 'com.cline.toll'
-version = '1.0'
-archivesBaseName = 'cline-ave-toll-accessories'
-
-minecraft {
-    mcVersion = '1.7.10'
-    username = 'Developer'
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
-}
-"""
-            open("build.gradle", "w").write(content)
-PY
-          fi
+          unzip -q "${{ github.event.inputs.mod_zip }}" -d work
+          ls -la work
 
       - name: Build JAR
         run: |
           cd work
-          java -version
-          if [ -x ./gradlew ]; then
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
             ./gradlew build --no-daemon --stacktrace
-          elif [ -f ./gradlew ]; then
-            chmod +x gradlew && ./gradlew build --no-daemon --stacktrace
           else
             gradle build --no-daemon --stacktrace
           fi
@@ -64,5 +41,5 @@ PY
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cline-toll-jar
+          name: mod-jar
           path: work/**/build/libs/*.jar
